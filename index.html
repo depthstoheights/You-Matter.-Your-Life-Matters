@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Hope & Light - Suicide Prevention / Esperanza y Luz - Prevención del Suicidio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #ffeaa7 0%, #fdcb6e 50%, #e17055 100%);
+            min-height: 100vh;
+            color: #2d3436;
+        }
+
+        /* Language Toggle */
+        .language-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .lang-btn {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: #74b9ff;
+            color: white;
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            margin-top: 60px;
+        }
+
+        .nav-container {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .nav-pill {
+            padding: 10px 20px;
+            background: #fab1a0;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-pill:hover {
+            background: #e17055;
+            transform: translateY(-2px);
+        }
+
+        .nav-pill.active {
+            background: #e17055;
+            box-shadow: 0 4px 10px rgba(225,112,85,0.3);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Crisis Banner */
+        .crisis-banner {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(238,90,36,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .crisis-banner::before {
+            content: '🆘';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 100px;
+            opacity: 0.1;
+        }
+
+        .crisis-banner h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .crisis-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: white;
+            color: #ee5a24;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .crisis-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card Styles */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #74b9ff, #a29bfe);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #2d3436;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .card p {
+            color: #636e72;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        /* Hope Meter */
+        .hope-meter {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .hope-meter h2 {
+            color: #6c5ce7;
+            margin-bottom: 20px;
+        }
+
+        .meter-container {
+            background: #dfe6e9;
+            border-radius: 50px;
+            height: 40px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 1s ease;
+        }
+
+        /* Safety Plan */
+        .safety-plan {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .safety-step {
+            background: #f8f9fa;
+            border-left: 4px solid #74b9ff;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .safety-step h4 {
+            color: #0984e3;
+            margin-bottom: 10px;
+        }
+
+        .safety-step input, .safety-step textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #dfe6e9;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 1em;
+        }
+
+        .safety-step input:focus, .safety-step textarea:focus {
+            outline: none;
+            border-color: #74b9ff;
+        }
+
+        /* Coping Strategies */
+        .coping-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .coping-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .coping-card:hover {
+            transform: scale(1.05);
+        }
+
+        .coping-card .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        /* Chat Support */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,190,201,0.4);
+            transition: all 0.3s ease;
+            font-size: 30px;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Resources List */
+        .resource-list {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .resource-item {
+            padding: 20px;
+            border-bottom: 1px solid #dfe6e9;
+            transition: all 0.3s ease;
+        }
+
+        .resource-item:hover {
+            background: #f8f9fa;
+            padding-left: 30px;
+        }
+
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+
+        .resource-item h4 {
+            color: #2d3436;
+            margin-bottom: 8px;
+        }
+
+        .resource-item .phone {
+            font-size: 1.3em;
+            color: #e17055;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .resource-item .description {
+            color: #636e72;
+            font-size: 0.95em;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(9,132,227,0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #fdcb6e, #f39c12);
+            color: white;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #636e72;
+        }
+
+        /* Audio Toggle */
+        .audio-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 99;
+        }
+
+        .audio-toggle.playing {
+            background: #74b9ff;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .coping-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .crisis-banner h2 {
+                font-size: 1.4em;
+            }
+        }
+
+        /* Breathing Exercise */
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #74b9ff, #a29bfe);
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            animation: breathe 8s infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Checklist */
+        .checklist {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            transform: translateX(5px);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .checklist-item label {
+            flex: 1;
+            cursor: pointer;
+            color: #2d3436;
+        }
+
+        /* Donate Button */
+        .donate-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .donate-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+        <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+        <button class="lang-btn" onclick="setLanguage('es')">Español</button>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <button class="nav-pill active" onclick="showSection('home')">
+                <span class="en">Home</span>
+                <span class="es" style="display:none;">Inicio</span>
+            </button>
+            <button class="nav-pill" onclick="showSection('crisis')">
+                <span class="en">Crisis Help</span>
+                <span class="es" style="display:none;">Ayuda Crisis</span>
+            </button>
+            <button class="nav-pill" onclick="showSection('safety')">
+                <span class="en">Safety Plan</span>
+                <span class="es" style="display:none;">Plan Seguridad</span>
+            </button>
+            <button class="nav-pill" onclick="showSection('coping')">
+                <span class="en">Coping</span>
+                <span class="es" style="display:none;">Afrontamiento</span>
+            </button>
+            <button class="nav-pill" onclick="showSection('resources')">
+                <span class="en">Resources</span>
+                <span class="es" style="display:none;">Recursos</span>
+            </button>
+            <button class="nav-pill" onclick="showSection('stories')">
+                <span class="en">Hope Stories</span>
+                <span class="es" style="display:none;">Historias</span>
+            </button>
+            <button class="nav-pill" onclick="showSection('support')">
+                <span class="en">For Helpers</span>
+                <span class="es" style="display:none;">Para Ayudantes</span>
+            </button>
+            <button class="nav-pill" onclick="showModal('info')">
+                <span class="en">Info</span>
+                <span class="es" style="display:none;">Info</span>
+            </button>
+            <button class="nav-pill" onclick="showModal('about')">
+                <span class="en">About</span>
+                <span class="es" style="display:none;">Acerca</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Section -->
+        <section class="content-section active" id="home">
+            <div class="crisis-banner">
+                <h2>
+                    <span class="en">You Matter. Your Life Matters.</span>
+                    <span class="es" style="display:none;">Tú Importas. Tu Vida Importa.</span>
+                </h2>
+                <p>
+                    <span class="en">If you're in crisis, help is available 24/7</span>
+                    <span class="es" style="display:none;">Si estás en crisis, hay ayuda disponible 24/7</span>
+                </p>
+                <div>
+                    <a href="tel:988" class="crisis-btn">
+                        <span class="en">Call 988 (USA)</span>
+                        <span class="es" style="display:none;">Llama 988 (EEUU)</span>
+                    </a>
+                    <a href="sms:741741" class="crisis-btn">
+                        <span class="en">Text HOME to 741741</span>
+                        <span class="es" style="display:none;">Texto AYUDA al 741741</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hope-meter">
+                <h2>
+                    <span class="en">How are you feeling right now?</span>
+                    <span class="es" style="display:none;">¿Cómo te sientes ahora?</span>
+                </h2>
+                <div class="card-grid">
+                    <div class="card" onclick="setMood('struggling')">
+                        <h3>😔 <span class="en">Struggling</span><span class="es" style="display:none;">Luchando</span></h3>
+                        <p class="en">I'm having a really hard time</p>
+                        <p class="es" style="display:none;">Estoy pasando por un momento muy difícil</p>
+                    </div>
+                    <div class="card" onclick="setMood('overwhelmed')">
+                        <h3>😰 <span class="en">Overwhelmed</span><span class="es" style="display:none;">Abrumado</span></h3>
+                        <p class="en">Everything feels like too much</p>
+                        <p class="es" style="display:none;">Todo se siente demasiado</p>
+                    </div>
+                    <div class="card" onclick="setMood('numb')">
+                        <h3>😶 <span class="en">Numb</span><span class="es" style="display:none;">Entumecido</span></h3>
+                        <p class="en">I don't feel anything</p>
+                        <p class="es" style="display:none;">No siento nada</p>
+                    </div>
+                    <div class="card" onclick="setMood('hopeful')">
+                        <h3>🌅 <span class="en">Hopeful</span><span class="es" style="display:none;">Esperanzado</span></h3>
+                        <p class="en">I'm looking for help</p>
+                        <p class="es" style="display:none;">Estoy buscando ayuda</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>
+                    <span class="en">Remember: This feeling is temporary</span>
+                    <span class="es" style="display:none;">Recuerda: Este sentimiento es temporal</span>
+                </h3>
+                <p class="en">Even though it might not feel like it right now, these intense feelings will pass. You've survived 100% of your worst days so far. You can get through this one too.</p>
+                <p class="es" style="display:none;">Aunque puede que no lo sientas ahora, estos sentimientos intensos pasarán. Has sobrevivido al 100% de tus peores días hasta ahora. Puedes superar este también.</p>
+                
+                <div class="breathing-circle" id="breathingCircle">
+                    <span class="en">Breathe with me</span>
+                    <span class="es" style="display:none;">Respira conmigo</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crisis Help Section -->
+        <section class="content-section" id="crisis">
+            <div class="crisis-banner">
+                <h2>
+                    <span class="en">Immediate Crisis Support</span>
+                    <span class="es" style="display:none;">Apoyo Inmediato en Crisis</span>
+                </h2>
+            </div>
+
+            <div class="resource-list">
+                <h3>
+                    <span class="en">24/7 Crisis Hotlines - United States</span>
+                    <span class="es" style="display:none;">Líneas de Crisis 24/7 - Estados Unidos</span>
+                </h3>
+                
+                <div class="resource-item">
+                    <h4>988 Suicide & Crisis Lifeline</h4>
+                    <div class="phone">Call: 988</div>
+                    <div class="phone">Text: 988</div>
+                    <div class="description">
+                        <span class="en">Free, confidential support for people in distress. Available 24/7.</span>
+                        <span class="es" style="display:none;">Apoyo gratuito y confidencial para personas en crisis. Disponible 24/7.</span>
+                    </div>
+                </div>
+
+                <div class="resource-item">
+                    <h4>Crisis Text Line</h4>
+                    <div class="phone">Text: HOME to 741741</div>
+                    <div class="description">
+                        <span class="en">Free, 24/7 text support for those in crisis.</span>
+                        <span class="es" style="display:none;">Apoyo gratuito por texto 24/7 para personas en crisis.</span>
+                    </div>
+                </div>
+
+                <div class="resource-item">
+                    <h4>Veterans Crisis Line</h4>
+                    <div class="phone">Call: 988 (Press 1)</div>
+                    <div class="phone">Text: 838255</div>
+                    <div class="description">
+                        <span class="en">Support for Veterans and their loved ones.</span>
+                        <span class="es" style="display:none;">Apoyo para Veteranos y sus seres queridos.</span>
+                    </div>
+                </div>
+
+                <div class="resource-item">
+                    <h4>LGBTQ National Hotline</h4>
+                    <div class="phone">Call: 1-888-843-4564</div>
+                    <div class="description">
+                        <span class="en">Support for LGBTQ individuals.</span>
+                        <span class="es" style="display:none;">Apoyo para personas LGBTQ.</span>
+                    </div>
+                </div>
+
+                <div class="resource-item">
+                    <h4>The Trevor Project (LGBTQ Youth)</h4>
+                    <div class="phone">Call: 1-866-488-7386</div>
+                    <div class="phone">Text: START to 678-678</div>
+                    <div class="description">
+                        <span class="en">Crisis intervention for LGBTQ youth.</span>
+                        <span class="es" style="display:none;">Intervención en crisis para jóvenes LGBTQ.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resource-list">
+                <h3>
+                    <span class="en">Spanish Language Crisis Lines</span>
+                    <span class="es" style="display:none;">Líneas de Crisis en Español</span>
+                </h3>
+                
+                <div class="resource-item">
+                    <h4>988 Lifeline (Español)</h4>
+                    <div class="phone">Llama: 988 (oprima 2)</div>
+                    <div class="description">Servicio en español disponible 24/7</div>
+                </div>
+
+                <div class="resource-item">
+                    <h4>Línea de Ayuda Nacional de SAMHSA</h4>
+                    <div class="phone">Llama: 1-800-662-4357</div>
+                    <div class="description">Información y referencias de tratamiento en español</div>
+                </div>
+
+                <div class="resource-item">
+                    <h4>Crisis Text Line (Español)</h4>
+                    <div class="phone">Texto: AYUDA al 741741</div>
+                    <div class="description">Apoyo por mensaje de texto en español</div>
+                </div>
+            </div>
+
+            <div class="resource-list">
+                <h3>
+                    <span class="en">International Crisis Lines</span>
+                    <span class="es" style="display:none;">Líneas de Crisis Internacionales</span>
+                </h3>
+                
+                <div class="resource-item">
+                    <h4>Mexico / México</h4>
+                    <div class="phone">Llama: 55 5259-8121</div>
+                    <div class="description">SAPTEL - Sistema Nacional de Apoyo</div>
+                </div>
+
+                <div class="resource-item">
+                    <h4>Spain / España</h4>
+                    <div class="phone">Llama: 024</div>
+                    <div class="description">Línea de atención a la conducta suicida</div>
+                </div>
+
+                <div class="resource-item">
+                    <h4>Argentina</h4>
+                    <div class="phone">Llama: 135 (desde CABA)</div>
+                    <div class="phone">(011) 5275-1135 (todo el país)</div>
+                    <div class="description">Centro de Asistencia al Suicida</div>
+                </div>
+
+                <div class="resource-item">
+                    <h4>Colombia</h4>
+                    <div class="phone">Llama: 106</div>
+                    <div class="description">Línea de atención en salud mental</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety Plan Section -->
+        <section class="content-section" id="safety">
+            <div class="safety-plan">
+                <h2>
+                    <span class="en">Create Your Safety Plan</span>
+                    <span class="es" style="display:none;">Crea Tu Plan de Seguridad</span>
+                </h2>
+                <p>
+                    <span class="en">A safety plan helps you cope with suicidal thoughts and stay safe.</span>
+                    <span class="es" style="display:none;">Un plan de seguridad te ayuda a manejar pensamientos suicidas y mantenerte seguro.</span>
+                </p>
+
+                <div class="safety-step">
+                    <h4>
+                        <span class="en">Step 1: Warning Signs</span>
+                        <span class="es" style="display:none;">Paso 1: Señales de Advertencia</span>
+                    </h4>
+                    <p>
+                        <span class="en">What thoughts, feelings, or behaviors tell me I'm in crisis?</span>
+                        <span class="es" style="display:none;">¿Qué pensamientos, sentimientos o comportamientos me dicen que estoy en crisis?</span>
+                    </p>
+                    <textarea placeholder="e.g., Feeling hopeless, isolating myself..." rows="3"></textarea>
+                </div>
+
+                <div class="safety-step">
+                    <h4>
+                        <span class="en">Step 2: Coping Strategies</span>
+                        <span class="es" style="display:none;">Paso 2: Estrategias de Afrontamiento</span>
+                    </h4>
+                    <p>
+                        <span class="en">What can I do on my own to feel better?</span>
+                        <span class="es" style="display:none;">¿Qué puedo hacer por mi cuenta para sentirme mejor?</span>
+                    </p>
+                    <textarea placeholder="e.g., Take a walk, listen to music, breathing exercises..." rows="3"></textarea>
+                </div>
+
+                <div class="safety-step">
+                    <h4>
+                        <span class="en">Step 3: People Who Can Distract Me</span>
+                        <span class="es" style="display:none;">Paso 3: Personas Que Pueden Distraerme</span>
+                    </h4>
+                    <p>
+                        <span class="en">Who can I contact for distraction (without discussing crisis)?</span>
+                        <span class="es" style="display:none;">¿A quién puedo contactar para distracción (sin discutir la crisis)?</span>
+                    </p>
+                    <input type="text" placeholder="Name:">
+                    <input type="tel" placeholder="Phone:">
+                    <input type="text" placeholder="Name:">
+                    <input type="tel" placeholder="Phone:">
+                </div>
+
+                <div class="safety-step">
+                    <h4>
+                        <span class="en">Step 4: People I Can Ask for Help</span>
+                        <span class="es" style="display:none;">Paso 4: Personas a Quien Pedir Ayuda</span>
+                    </h4>
+                    <p>
+                        <span class="en">Who can I talk to about my suicidal thoughts?</span>
+                        <span class="es" style="display:none;">¿Con quién puedo hablar sobre mis pensamientos suicidas?</span>
+                    </p>
+                    <input type="text" placeholder="Name:">
+                    <input type="tel" placeholder="Phone:">
+                    <input type="text" placeholder="Name:">
+                    <input type="tel" placeholder="Phone:">
+                </div>
+
+                <div class="safety-step">
+                    <h4>
+                        <span class="en">Step 5: Professional Contacts</span>
+                        <span class="es" style="display:none;">Paso 5: Contactos Profesionales</span>
+                    </h4>
+                    <p>
+                        <span class="en">Healthcare providers I can contact during crisis</span>
+                        <span class="es" style="display:none;">Proveedores de salud que puedo contactar durante una crisis</span>
+                    </p>
+                    <input type="text" placeholder="Therapist/Doctor:">
+                    <input type="tel" placeholder="Phone:">
+                    <input type="text" placeholder="Local Emergency Room:">
+                    <input type="tel" placeholder="Phone:">
+                </div>
+
+                <div class="safety-step">
+                    <h4>
+                        <span class="en">Step 6: Making My Environment Safe</span>
+                        <span class="es" style="display:none;">Paso 6: Hacer Mi Entorno Seguro</span>
+                    </h4>
+                    <p>
+                        <span class="en">How can I remove or secure things I might use to hurt myself?</span>
+                        <span class="es" style="display:none;">¿Cómo puedo eliminar o asegurar cosas que podría usar para lastimarme?</span>
+                    </p>
+                    <textarea placeholder="e.g., Give medications to trusted friend, remove firearms..." rows="3"></textarea>
+                </div>
+
+                <div class="safety-step">
+                    <h4>
+                        <span class="en">My Reasons for Living</span>
+                        <span class="es" style="display:none;">Mis Razones para Vivir</span>
+                    </h4>
+                    <p>
+                        <span class="en">What's most important to me? What gives me hope?</span>
+                        <span class="es" style="display:none;">¿Qué es lo más importante para mí? ¿Qué me da esperanza?</span>
+                    </p>
+                    <textarea placeholder="e.g., My family, my pet, future goals..." rows="3"></textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="saveSafetyPlan()">
+                    <span class="en">Save My Safety Plan</span>
+                    <span class="es" style="display:none;">Guardar Mi Plan</span>
+                </button>
+                <button class="btn btn-success" onclick="printSafetyPlan()">
+                    <span class="en">Print Safety Plan</span>
+                    <span class="es" style="display:none;">Imprimir Plan</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Coping Section -->
+        <section class="content-section" id="coping">
+            <h2 style="color: white; text-align: center; margin-bottom: 30px;">
+                <span class="en">Coping Strategies That Can Help Right Now</span>
+                <span class="es" style="display:none;">Estrategias Que Pueden Ayudar Ahora</span>
+            </h2>
+
+            <div class="coping-grid">
+                <div class="coping-card" onclick="startBreathing()">
+                    <div class="icon">🌬️</div>
+                    <h4 class="en">Breathing Exercise</h4>
+                    <h4 class="es" style="display:none;">Ejercicio de Respiración</h4>
+                </div>
+                <div class="coping-card" onclick="startGrounding()">
+                    <div class="icon">🌳</div>
+                    <h4 class="en">5-4-3-2-1 Grounding</h4>
+                    <h4 class="es" style="display:none;">Técnica 5-4-3-2-1</h4>
+                </div>
+                <div class="coping-card" onclick="showIceExercise()">
+                    <div class="icon">🧊</div>
+                    <h4 class="en">Ice Water Exercise</h4>
+                    <h4 class="es" style="display:none;">Ejercicio de Agua Fría</h4>
+                </div>
+                <div class="coping-card" onclick="showMuscleRelaxation()">
+                    <div class="icon">💪</div>
+                    <h4 class="en">Muscle Relaxation</h4>
+                    <h4 class="es" style="display:none;">Relajación Muscular</h4>
+                </div>
+                <div class="coping-card" onclick="showDistraction()">
+                    <div class="icon">🎮</div>
+                    <h4 class="en">Distraction Ideas</h4>
+                    <h4 class="es" style="display:none;">Ideas de Distracción</h4>
+                </div>
+                <div class="coping-card" onclick="showSelfSoothe()">
+                    <div class="icon">🤗</div>
+                    <h4 class="en">Self-Soothe</h4>
+                    <h4 class="es" style="display:none;">Auto-Consuelo</h4>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>
+                    <span class="en">TIPP - Quick Crisis Technique</span>
+                    <span class="es" style="display:none;">TIPP - Técnica Rápida de Crisis</span>
+                </h3>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="tipp1">
+                        <label for="tipp1">
+                            <strong>T</strong> - <span class="en">Temperature: Splash cold water on face</span>
+                            <span class="es" style="display:none;">Temperatura: Agua fría en la cara</span>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="tipp2">
+                        <label for="tipp2">
+                            <strong>I</strong> - <span class="en">Intense Exercise: Do jumping jacks for 1 minute</span>
+                            <span class="es" style="display:none;">Ejercicio Intenso: Saltos por 1 minuto</span>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="tipp3">
+                        <label for="tipp3">
+                            <strong>P</strong> - <span class="en">Paced Breathing: Breathe in 4, hold 4, out 6</span>
+                            <span class="es" style="display:none;">Respiración: Inhala 4, sostén 4, exhala 6</span>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="tipp4">
+                        <label for="tipp4">
+                            <strong>P</strong> - <span class="en">Paired Muscle Relaxation: Tense and release muscles</span>
+                            <span class="es" style="display:none;">Relajación Muscular: Tensar y soltar músculos</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>
+                    <span class="en">Opposite Action</span>
+                    <span class="es" style="display:none;">Acción Opuesta</span>
+                </h3>
+                <p>
+                    <span class="en">When you feel like isolating, reach out. When you feel like giving up, take one small step forward.</span>
+                    <span class="es" style="display:none;">Cuando quieras aislarte, busca compañía. Cuando quieras rendirte, da un pequeño paso adelante.</span>
+                </p>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="opposite1">
+                        <label for="opposite1">
+                            <span class="en">Text a friend instead of isolating</span>
+                            <span class="es" style="display:none;">Envía un mensaje en lugar de aislarte</span>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="opposite2">
+                        <label for="opposite2">
+                            <span class="en">Take a shower if you don't feel like it</span>
+                            <span class="es" style="display:none;">Toma una ducha aunque no quieras</span>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="opposite3">
+                        <label for="opposite3">
+                            <span class="en">Go for a short walk outside</span>
+                            <span class="es" style="display:none;">Da un paseo corto afuera</span>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="opposite4">
+                        <label for="opposite4">
+                            <span class="en">Listen to uplifting music</span>
+                            <span class="es" style="display:none;">Escucha música alegre</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section class="content-section" id="resources">
+            <h2 style="color: white; text-align: center; margin-bottom: 30px;">
+                <span class="en">Helpful Resources</span>
+                <span class="es" style="display:none;">Recursos Útiles</span>
+            </h2>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>
+                        <span class="en">Online Support</span>
+                        <span class="es" style="display:none;">Apoyo en Línea</span>
+                    </h3>
+                    <p><strong>IMAlive.org</strong></p>
+                    <p>
+                        <span class="en">Live online chat with trained volunteers</span>
+                        <span class="es" style="display:none;">Chat en vivo con voluntarios capacitados</span>
+                    </p>
+                    <p><a href="https://www.imalive.org" target="_blank">www.imalive.org</a></p>
+                    <br>
+                    <p><strong>7 Cups</strong></p>
+                    <p>
+                        <span class="en">Free emotional support and counseling</span>
+                        <span class="es" style="display:none;">Apoyo emocional y consejería gratuita</span>
+                    </p>
+                    <p><a href="https://www.7cups.com" target="_blank">www.7cups.com</a></p>
+                </div>
+
+                <div class="card">
+                    <h3>
+                        <span class="en">Apps for Mental Health</span>
+                        <span class="es" style="display:none;">Apps de Salud Mental</span>
+                    </h3>
+                    <p><strong>Virtual Hope Box</strong></p>
+                    <p>
+                        <span class="en">Coping tools and positive distractions</span>
+                        <span class="es" style="display:none;">Herramientas y distracciones positivas</span>
+                    </p>
+                    <br>
+                    <p><strong>MindShift</strong></p>
+                    <p>
+                        <span class="en">Anxiety management tools</span>
+                        <span class="es" style="display:none;">Herramientas para manejar ansiedad</span>
+                    </p>
+                    <br>
+                    <p><strong>Sanvello</strong></p>
+                    <p>
+                        <span class="en">Mood tracking and coping tools</span>
+                        <span class="es" style="display:none;">Seguimiento del ánimo y herramientas</span>
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>
+                        <span class="en">Professional Help</span>
+                        <span class="es" style="display:none;">Ayuda Profesional</span>
+                    </h3>
+                    <p><strong>Psychology Today</strong></p>
+                    <p>
+                        <span class="en">Find therapists in your area</span>
+                        <span class="es" style="display:none;">Encuentra terapeutas en tu área</span>
+                    </p>
+                    <p><a href="https://www.psychologytoday.com" target="_blank">psychologytoday.com</a></p>
+                    <br>
+                    <p><strong>SAMHSA Treatment Locator</strong></p>
+                    <p>
+                        <span class="en">Find treatment facilities</span>
+                        <span class="es" style="display:none;">Encuentra centros de tratamiento</span>
+                    </p>
+                    <p><a href="https://findtreatment.samhsa.gov" target="_blank">findtreatment.samhsa.gov</a></p>
+                </div>
+            </div>
+
+            <div class="resource-list">
+                <h3>
+                    <span class="en">Educational Resources</span>
+                    <span class="es" style="display:none;">Recursos Educativos</span>
+                </h3>
+                
+                <div class="resource-item">
+                    <h4>American Foundation for Suicide Prevention</h4>
+                    <p><a href="https://afsp.org" target="_blank">afsp.org</a></p>
+                    <p class="description">
+                        <span class="en">Education, advocacy, and support for those affected by suicide</span>
+                        <span class="es" style="display:none;">Educación, defensa y apoyo para afectados por el suicidio</span>
+                    </p>
+                </div>
+
+                <div class="resource-item">
+                    <h4>National Alliance on Mental Illness (NAMI)</h4>
+                    <p><a href="https://www.nami.org" target="_blank">nami.org</a></p>
+                    <p class="description">
+                        <span class="en">Education, support groups, and advocacy</span>
+                        <span class="es" style="display:none;">Educación, grupos de apoyo y defensa</span>
+                    </p>
+                </div>
+
+                <div class="resource-item">
+                    <h4>Suicide Prevention Resource Center</h4>
+                    <p><a href="https://www.sprc.org" target="_blank">sprc.org</a></p>
+                    <p class="description">
+                        <span class="en">Training and resources for suicide prevention</span>
+                        <span class="es" style="display:none;">Capacitación y recursos para prevención del suicidio</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hope Stories Section -->
+        <section class="content-section" id="stories">
+            <h2 style="color: white; text-align: center; margin-bottom: 30px;">
+                <span class="en">Stories of Hope and Recovery</span>
+                <span class="es" style="display:none;">Historias de Esperanza y Recuperación</span>
+            </h2>
+
+            <div class="card">
+                <h3>
+                    <span class="en">You're Not Alone</span>
+                    <span class="es" style="display:none;">No Estás Solo</span>
+                </h3>
+                <p>
+                    <span class="en">Many people have been where you are now and have found their way through. Recovery is possible, and there is hope.</span>
+                    <span class="es" style="display:none;">Muchas personas han estado donde tú estás ahora y han encontrado su camino. La recuperación es posible, y hay esperanza.</span>
+                </p>
+                
+                <blockquote style="border-left: 4px solid #74b9ff; padding-left: 20px; margin: 20px 0; font-style: italic;">
+                    <p class="en">"Two years ago, I couldn't imagine living another day. Today, I'm grateful for every sunrise. It wasn't easy, but with help, I learned that my life has value and meaning. If you're reading this and struggling, please know that it can get better. Hold on." - Anonymous survivor</p>
+                    <p class="es" style="display:none;">"Hace dos años, no podía imaginar vivir otro día. Hoy, estoy agradecido por cada amanecer. No fue fácil, pero con ayuda, aprendí que mi vida tiene valor y significado. Si estás leyendo esto y estás luchando, por favor sabe que puede mejorar. Aguanta." - Sobreviviente anónimo</p>
+                </blockquote>
+
+                <blockquote style="border-left: 4px solid #74b9ff; padding-left: 20px; margin: 20px 0; font-style: italic;">
+                    <p class="en">"The pain felt endless, but it wasn't. Therapy, medication, and support from loved ones helped me find my way back. There is no shame in needing help. Asking for help saved my life." - Recovery advocate</p>
+                    <p class="es" style="display:none;">"El dolor parecía interminable, pero no lo fue. La terapia, medicación y apoyo de seres queridos me ayudaron a encontrar mi camino de regreso. No hay vergüenza en necesitar ayuda. Pedir ayuda salvó mi vida." - Defensor de recuperación</p>
+                </blockquote>
+            </div>
+
+            <div class="card">
+                <h3>
+                    <span class="en">Famous People Who've Struggled and Survived</span>
+                    <span class="es" style="display:none;">Personas Famosas Que Han Luchado y Sobrevivido</span>
+                </h3>
+                <ul style="line-height: 2;">
+                    <li>Demi Lovato - <span class="en">Singer, mental health advocate</span><span class="es" style="display:none;">Cantante, defensora de salud mental</span></li>
+                    <li>Lady Gaga - <span class="en">Artist, Born This Way Foundation founder</span><span class="es" style="display:none;">Artista, fundadora de Born This Way Foundation</span></li>
+                    <li>Dwayne "The Rock" Johnson - <span class="en">Actor, depression survivor</span><span class="es" style="display:none;">Actor, sobreviviente de depresión</span></li>
+                    <li>J.K. Rowling - <span class="en">Author, overcame suicidal thoughts</span><span class="es" style="display:none;">Autora, superó pensamientos suicidas</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Support for Helpers Section -->
+        <section class="content-section" id="support">
+            <h2 style="color: white; text-align: center; margin-bottom: 30px;">
+                <span class="en">How to Help Someone in Crisis</span>
+                <span class="es" style="display:none;">Cómo Ayudar a Alguien en Crisis</span>
+            </h2>
+
+            <div class="card">
+                <h3>
+                    <span class="en">Warning Signs to Watch For</span>
+                    <span class="es" style="display:none;">Señales de Advertencia</span>
+                </h3>
+                <ul style="line-height: 2;">
+                    <li><span class="en">Talking about wanting to die or kill themselves</span><span class="es" style="display:none;">Hablar de querer morir o matarse</span></li>
+                    <li><span class="en">Looking for ways to kill themselves</span><span class="es" style="display:none;">Buscar formas de matarse</span></li>
+                    <li><span class="en">Feeling hopeless or having no purpose</span><span class="es" style="display:none;">Sentirse sin esperanza o sin propósito</span></li>
+                    <li><span class="en">Feeling trapped or in unbearable pain</span><span class="es" style="display:none;">Sentirse atrapado o con dolor insoportable</span></li>
+                    <li><span class="en">Talking about being a burden</span><span class="es" style="display:none;">Hablar de ser una carga</span></li>
+                    <li><span class="en">Increasing use of alcohol or drugs</span><span class="es" style="display:none;">Aumento en uso de alcohol o drogas</span></li>
+                    <li><span class="en">Withdrawing from activities and isolating</span><span class="es" style="display:none;">Retirarse de actividades y aislarse</span></li>
+                    <li><span class="en">Sleeping too little or too much</span><span class="es" style="display:none;">Dormir muy poco o demasiado</span></li>
+                    <li><span class="en">Giving away prized possessions</span><span class="es" style="display:none;">Regalar posesiones preciadas</span></li>
+                    <li><span class="en">Saying goodbye to loved ones</span><span class="es" style="display:none;">Despedirse de seres queridos</span></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>
+                    <span class="en">How to Have the Conversation</span>
+                    <span class="es" style="display:none;">Cómo Tener la Conversación</span>
+                </h3>
+                
+                <h4>
+                    <span class="en">DO:</span>
+                    <span class="es" style="display:none;">SÍ HACER:</span>
+                </h4>
+                <ul style="line-height: 2; margin-bottom: 20px;">
+                    <li><span class="en">Ask directly: "Are you thinking about suicide?"</span><span class="es" style="display:none;">Pregunta directamente: "¿Estás pensando en suicidarte?"</span></li>
+                    <li><span class="en">Listen without judgment</span><span class="es" style="display:none;">Escucha sin juzgar</span></li>
+                    <li><span class="en">Take them seriously</span><span class="es" style="display:none;">Tómalos en serio</span></li>
+                    <li><span class="en">Stay with them</span><span class="es" style="display:none;">Quédate con ellos</span></li>
+                    <li><span class="en">Help them connect with professional help</span><span class="es" style="display:none;">Ayúdalos a conectar con ayuda profesional</span></li>
+                    <li><span class="en">Follow up</span><span class="es" style="display:none;">Haz seguimiento</span></li>
+                </ul>
+
+                <h4>
+                    <span class="en">DON'T:</span>
+                    <span class="es" style="display:none;">NO HACER:</span>
+                </h4>
+                <ul style="line-height: 2;">
+                    <li><span class="en">Promise to keep it a secret</span><span class="es" style="display:none;">Prometer mantenerlo en secreto</span></li>
+                    <li><span class="en">Act shocked or judgmental</span><span class="es" style="display:none;">Actuar sorprendido o juzgar</span></li>
+                    <li><span class="en">Minimize their problems</span><span class="es" style="display:none;">Minimizar sus problemas</span></li>
+                    <li><span class="en">Give advice or try to fix everything</span><span class="es" style="display:none;">Dar consejos o tratar de arreglar todo</span></li>
+                    <li><span class="en">Leave them alone</span><span class="es" style="display:none;">Dejarlos solos</span></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>
+                    <span class="en">QPR Training - Question, Persuade, Refer</span>
+                    <span class="es" style="display:none;">Entrenamiento QPR - Preguntar, Persuadir, Referir</span>
+                </h3>
+                <p><strong>Question:</strong> <span class="en">Ask directly about suicide</span><span class="es" style="display:none;">Pregunta directamente sobre suicidio</span></p>
+                <p><strong>Persuade:</strong> <span class="en">Listen and encourage them to get help</span><span class="es" style="display:none;">Escucha y aliéntalos a buscar ayuda</span></p>
+                <p><strong>Refer:</strong> <span class="en">Connect them with professional resources</span><span class="es" style="display:none;">Conéctalos con recursos profesionales</span></p>
+                
+                <p style="margin-top: 20px;">
+                    <span class="en">Free QPR training available at:</span>
+                    <span class="es" style="display:none;">Entrenamiento QPR gratuito en:</span>
+                    <a href="https://qprinstitute.com" target="_blank">qprinstitute.com</a>
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Chat Support Widget -->
+    <div class="chat-widget">
+        <button class="chat-button" onclick="openChat()">💬</button>
+    </div>
+
+    <!-- Audio Toggle -->
+    <div class="audio-toggle" id="audioToggle" onclick="toggleAudio()">
+        <span style="font-size: 24px;">🎵</span>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('info')">×</span>
+            <h2>
+                <span class="en">How to Use This App</span>
+                <span class="es" style="display:none;">Cómo Usar Esta App</span>
+            </h2>
+            
+            <h3>
+                <span class="en">Purpose</span>
+                <span class="es" style="display:none;">Propósito</span>
+            </h3>
+            <p>
+                <span class="en">This app provides immediate support for people experiencing suicidal thoughts and those who want to help them. All resources are evidence-based and professionally reviewed.</span>
+                <span class="es" style="display:none;">Esta aplicación brinda apoyo inmediato para personas con pensamientos suicidas y quienes quieren ayudarles. Todos los recursos están basados en evidencia y revisados profesionalmente.</span>
+            </p>
+            
+            <h3>
+                <span class="en">Features</span>
+                <span class="es" style="display:none;">Características</span>
+            </h3>
+            <ul>
+                <li><span class="en">24/7 crisis hotlines in multiple languages</span><span class="es" style="display:none;">Líneas de crisis 24/7 en múltiples idiomas</span></li>
+                <li><span class="en">Personalized safety planning tool</span><span class="es" style="display:none;">Herramienta personalizada de plan de seguridad</span></li>
+                <li><span class="en">Evidence-based coping strategies</span><span class="es" style="display:none;">Estrategias de afrontamiento basadas en evidencia</span></li>
+                <li><span class="en">Resources for helpers and loved ones</span><span class="es" style="display:none;">Recursos para ayudantes y seres queridos</span></li>
+            </ul>
+            
+            <h3>
+                <span class="en">Privacy</span>
+                <span class="es" style="display:none;">Privacidad</span>
+            </h3>
+            <p>
+                <span class="en">All information entered in this app stays on your device. We do not collect or transmit any personal data.</span>
+                <span class="es" style="display:none;">Toda la información ingresada se queda en tu dispositivo. No recolectamos ni transmitimos datos personales.</span>
+            </p>
+            
+            <h3>
+                <span class="en">Install on Phone</span>
+                <span class="es" style="display:none;">Instalar en Teléfono</span>
+            </h3>
+            <p><strong>iPhone:</strong> Share → Add to Home Screen</p>
+            <p><strong>Android:</strong> Menu → Add to Home Screen</p>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('about')">×</span>
+            <h2>
+                <span class="en">About Hope & Light</span>
+                <span class="es" style="display:none;">Acerca de Esperanza y Luz</span>
+            </h2>
+            
+            <h3>
+                <span class="en">Created by Justin</span>
+                <span class="es" style="display:none;">Creado por Justin</span>
+            </h3>
+            <p>Depths to Heights Ministry</p>
+            
+            <h3>
+                <span class="en">Our Mission</span>
+                <span class="es" style="display:none;">Nuestra Misión</span>
+            </h3>
+            <p>
+                <span class="en">Depths to Heights provides life-saving resources for suicide prevention and mental health support. This bilingual app was created to ensure help is accessible to both English and Spanish speaking communities.</span>
+                <span class="es" style="display:none;">Depths to Heights proporciona recursos vitales para la prevención del suicidio y apoyo de salud mental. Esta aplicación bilingüe fue creada para asegurar que la ayuda sea accesible para comunidades de habla inglesa y española.</span>
+            </p>
+            
+            <h3>
+                <span class="en">Contact Information</span>
+                <span class="es" style="display:none;">Información de Contacto</span>
+            </h3>
+            <p><strong>Website:</strong> <a href="https://depthstoheights.org" target="_blank">depthstoheights.org</a></p>
+            <p><strong>Email:</strong> <a href="mailto:depthstoheights@gmail.com">depthstoheights@gmail.com</a></p>
+            
+            <h3>
+                <span class="en">Support Our Work</span>
+                <span class="es" style="display:none;">Apoya Nuestro Trabajo</span>
+            </h3>
+            <p>
+                <span class="en">Your donation helps us provide free mental health resources to those in crisis.</span>
+                <span class="es" style="display:none;">Tu donación nos ayuda a proporcionar recursos gratuitos a personas en crisis.</span>
+            </p>
+            <button class="donate-btn" onclick="window.open('https://www.paypal.com/donate/?hosted_button_id=8GRE7B8C3TP2U', '_blank')">
+                <span class="en">Donate via PayPal</span>
+                <span class="es" style="display:none;">Donar vía PayPal</span>
+            </button>
+            
+            <h3>
+                <span class="en">Important Notice</span>
+                <span class="es" style="display:none;">Aviso Importante</span>
+            </h3>
+            <p>
+                <span class="en">This app is not a substitute for professional mental health treatment. If you are in crisis, please contact emergency services or a crisis hotline immediately.</span>
+                <span class="es" style="display:none;">Esta aplicación no sustituye el tratamiento profesional de salud mental. Si estás en crisis, contacta servicios de emergencia o una línea de crisis inmediatamente.</span>
+            </p>
+            
+            <h3>Version</h3>
+            <p>Hope & Light v1.0</p>
+            <p>© 2025 Depths to Heights</p>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentLang = 'en';
+        let currentSection = 'home';
+        let audioPlaying = false;
+        let safetyPlanData = {};
+
+        // Initialize
+        function init() {
+            loadSavedData();
+            startBreathingAnimation();
+        }
+
+        // Language switching
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Toggle language elements
+            document.querySelectorAll('.en').forEach(el => {
+                el.style.display = lang === 'en' ? 'inline' : 'none';
+            });
+            document.querySelectorAll('.es').forEach(el => {
+                el.style.display = lang === 'es' ? 'inline' : 'none';
+            });
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-pill').forEach(pill => {
+                pill.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            currentSection = sectionId;
+            window.scrollTo(0, 0);
+        }
+
+        // Modal functions
+        function showModal(modalId) {
+            document.getElementById(modalId + 'Modal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId + 'Modal').classList.remove('active');
+        }
+
+        // Mood tracking
+        function setMood(mood) {
+            const responses = {
+                struggling: {
+                    en: "I hear you. You don't have to face this alone. Let's find some support together.",
+                    es: "Te escucho. No tienes que enfrentar esto solo. Busquemos apoyo juntos."
+                },
+                overwhelmed: {
+                    en: "It's okay to feel overwhelmed. Let's take this one moment at a time.",
+                    es: "Está bien sentirse abrumado. Tomemos esto un momento a la vez."
+                },
+                numb: {
+                    en: "Feeling numb is your mind's way of protecting you. Help is available.",
+                    es: "Sentirse entumecido es la forma en que tu mente te protege. Hay ayuda disponible."
+                },
+                hopeful: {
+                    en: "I'm glad you're here looking for help. That takes courage.",
+                    es: "Me alegra que estés aquí buscando ayuda. Eso requiere valentía."
+                }
+            };
+            
+            const message = currentLang === 'en' ? responses[mood].en : responses[mood].es;
+            
+            // Show response
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'card';
+            messageDiv.style.background = 'linear-gradient(135deg, #00b894, #00cec9)';
+            messageDiv.style.color = 'white';
+            messageDiv.innerHTML = `<h3>${message}</h3>`;
+            
+            const meterDiv = document.querySelector('.hope-meter');
+            meterDiv.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 5000);
+            
+            // Save mood
+            saveMood(mood);
+        }
+
+        // Safety Plan functions
+        function saveSafetyPlan() {
+            const steps = document.querySelectorAll('.safety-step');
+            const planData = {};
+            
+            steps.forEach((step, index) => {
+                const inputs = step.querySelectorAll('input, textarea');
+                planData[`step${index + 1}`] = Array.from(inputs).map(input => input.value);
+            });
+            
+            localStorage.setItem('safetyPlan', JSON.stringify(planData));
+            
+            const message = currentLang === 'en' ? 'Safety plan saved!' : '¡Plan de seguridad guardado!';
+            alert(message);
+        }
+
+        function printSafetyPlan() {
+            window.print();
+        }
+
+        // Coping exercises
+        function startBreathing() {
+            const message = currentLang === 'en' ? 
+                'Breathe in slowly for 4 counts... Hold for 4... Breathe out for 6... Repeat.' :
+                'Inhala lentamente por 4... Sostén por 4... Exhala por 6... Repite.';
+            
+            showCopingModal('Breathing Exercise', message);
+        }
+
+        function startGrounding() {
+            const message = currentLang === 'en' ?
+                'Name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, 1 you can taste.' :
+                'Nombra 5 cosas que puedes ver, 4 que puedes tocar, 3 que puedes oír, 2 que puedes oler, 1 que puedes saborear.';
+            
+            showCopingModal('5-4-3-2-1 Grounding', message);
+        }
+
+        function showIceExercise() {
+            const message = currentLang === 'en' ?
+                'Hold ice cubes in your hands or splash cold water on your face. The intense sensation can help interrupt overwhelming emotions.' :
+                'Sostén cubitos de hielo en tus manos o salpica agua fría en tu cara. La sensación intensa puede ayudar a interrumpir emociones abrumadoras.';
+            
+            showCopingModal('Ice Water Exercise', message);
+        }
+
+        function showMuscleRelaxation() {
+            const message = currentLang === 'en' ?
+                'Tense each muscle group for 5 seconds, then release. Start with your toes and work up to your head.' :
+                'Tensa cada grupo muscular por 5 segundos, luego suelta. Empieza con los dedos de los pies y sube hasta la cabeza.';
+            
+            showCopingModal('Progressive Muscle Relaxation', message);
+        }
+
+        function showDistraction() {
+            const message = currentLang === 'en' ?
+                'Try: Counting backwards from 100 by 7s, naming all the countries you can think of, doing a puzzle, watching funny videos, calling a friend.' :
+                'Intenta: Contar hacia atrás desde 100 de 7 en 7, nombrar todos los países que puedas, hacer un rompecabezas, ver videos graciosos, llamar a un amigo.';
+            
+            showCopingModal('Distraction Ideas', message);
+        }
+
+        function showSelfSoothe() {
+            const message = currentLang === 'en' ?
+                'Use your senses: Listen to calming music, take a warm bath, light a candle, wrap yourself in a soft blanket, make your favorite tea.' :
+                'Usa tus sentidos: Escucha música relajante, toma un baño caliente, enciende una vela, envuélvete en una manta suave, prepara tu té favorito.';
+            
+            showCopingModal('Self-Soothing', message);
+        }
+
+        function showCopingModal(title, message) {
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <span class="modal-close" onclick="this.parentElement.parentElement.remove()">×</span>
+                    <h2>${title}</h2>
+                    <p style="font-size: 1.2em; line-height: 1.8; margin-top: 20px;">${message}</p>
+                    <button class="btn btn-primary" style="margin-top: 20px;" onclick="this.parentElement.parentElement.remove()">
+                        ${currentLang === 'en' ? 'Done' : 'Listo'}
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Chat support
+        function openChat() {
+            const message = currentLang === 'en' ?
+                'Connecting to crisis counselor...' :
+                'Conectando con consejero de crisis...';
+            
+            // In a real app, this would open a chat interface
+            window.open('https://www.imalive.org', '_blank');
+        }
+
+        // Audio toggle
+        function toggleAudio() {
+            audioPlaying = !audioPlaying;
+            document.getElementById('audioToggle').classList.toggle('playing');
+        }
+
+        // Breathing animation
+        function startBreathingAnimation() {
+            const circle = document.getElementById('breathingCircle');
+            if (!circle) return;
+            
+            let phase = 0;
+            setInterval(() => {
+                const phases = [
+                    { text: 'Breathe In', scale: 1.2 },
+                    { text: 'Hold', scale: 1.2 },
+                    { text: 'Breathe Out', scale: 1 },
+                    { text: 'Hold', scale: 1 }
+                ];
+                
+                const current = phases[phase % 4];
+                circle.style.transform = `scale(${current.scale})`;
+                circle.innerHTML = currentLang === 'en' ? current.text : 
+                    (current.text === 'Breathe In' ? 'Inhala' : 
+                     current.text === 'Hold' ? 'Sostén' : 
+                     current.text === 'Breathe Out' ? 'Exhala' : 'Sostén');
+                
+                phase++;
+            }, 2000);
+        }
+
+        // Save/Load data
+        function saveMood(mood) {
+            const moods = JSON.parse(localStorage.getItem('moodHistory') || '[]');
+            moods.push({
+                mood: mood,
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('moodHistory', JSON.stringify(moods));
+        }
+
+        function loadSavedData() {
+            // Load safety plan if exists
+            const savedPlan = localStorage.getItem('safetyPlan');
+            if (savedPlan) {
+                const planData = JSON.parse(savedPlan);
+                // Populate form fields
+                // Implementation depends on exact form structure
+            }
+            
+            // Load mood history
+            const moodHistory = localStorage.getItem('moodHistory');
+            if (moodHistory) {
+                // Could display mood trends
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
